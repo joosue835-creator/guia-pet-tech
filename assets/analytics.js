@@ -63,4 +63,19 @@
             placement: placement || "vitrine"
         });
     };
+
+    // Rastreia automaticamente links de afiliado em páginas de guias via atributo data-affiliate-track
+    document.addEventListener("click", function (event) {
+        const link = event.target.closest("a[data-affiliate-track]");
+        if (!link) return;
+        window.trackAffiliateClick(
+            {
+                id: link.getAttribute("data-product-id") || "",
+                name: link.getAttribute("data-affiliate-track") || "Produto",
+                targetPet: link.getAttribute("data-product-category") || "geral"
+            },
+            link.getAttribute("data-placement") || "guia_seo",
+            link.getAttribute("data-store") || "Mercado Livre"
+        );
+    });
 })();

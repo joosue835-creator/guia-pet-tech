@@ -358,7 +358,7 @@ const setupSearch = () => {
 
 // Event Listeners para Filtros do Menu
 const setupFilters = () => {
-    const items = document.querySelectorAll('.category-item');
+    const items = document.querySelectorAll('.category-item[data-category]');
     items.forEach(item => {
         item.addEventListener('click', () => {
             const category = item.dataset.category;
