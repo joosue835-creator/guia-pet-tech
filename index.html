@@ -3,91 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia Pet Tech | Vitrine de Acessórios & Tecnologia Pet</title>
-    <meta name="description" content="A melhor seleção de produtos inteligentes, tecnologia e conforto para cães e gatos. Curadoria oficial com ofertas exclusivas do Mercado Livre.">
-    
-    <!-- Open Graph / Redes Sociais -->
+    <title>Guia Pet Tech | Curadoria de Tecnologia e Acessórios para Cães e Gatos</title>
+    <meta name="description" content="Curadoria independente de acessórios, conforto e tecnologia pet para cães e gatos. Compare características e consulte ofertas atualizadas no Mercado Livre.">
+    <link rel="canonical" href="https://guia-pet-tech.vercel.app/">
+
+    <!-- Open Graph / Pinterest / Redes Sociais -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Guia Pet Tech">
     <meta property="og:url" content="https://guia-pet-tech.vercel.app/">
-    <meta property="og:title" content="Guia Pet Tech | Vitrine de Acessórios & Tecnologia Pet">
-    <meta property="og:description" content="A melhor seleção de produtos inteligentes, tecnologia e conforto para cães e gatos. Curadoria oficial com ofertas exclusivas do Mercado Livre.">
+    <meta property="og:title" content="Guia Pet Tech | Curadoria de Tecnologia e Acessórios para Cães e Gatos">
+    <meta property="og:description" content="Curadoria independente de acessórios, conforto e tecnologia pet para cães e gatos. Links de afiliado sem custo extra.">
     <meta property="og:image" content="https://guia-pet-tech.vercel.app/thumbnail.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Guia Pet Tech - Curadoria de Tecnologia e Acessórios Pet">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guia Pet Tech | Curadoria de Tecnologia e Acessórios Pet">
+    <meta name="twitter:description" content="Curadoria independente de acessórios, conforto e tecnologia pet para cães e gatos.">
+    <meta name="twitter:image" content="https://guia-pet-tech.vercel.app/thumbnail.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="assets/styles.css">
+
+    <link rel="stylesheet" href="assets/styles.css?v=3.0">
     <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Vercel Web Analytics (ativo automaticamente após habilitar na aba Analytics da Vercel) -->
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Dados Estruturados (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://guia-pet-tech.vercel.app/#website",
+          "url": "https://guia-pet-tech.vercel.app/",
+          "name": "Guia Pet Tech",
+          "description": "Curadoria independente de acessórios, conforto e tecnologia pet para cães e gatos.",
+          "inLanguage": "pt-BR"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://guia-pet-tech.vercel.app/#organization",
+          "name": "Guia Pet Tech",
+          "url": "https://guia-pet-tech.vercel.app/",
+          "logo": "https://guia-pet-tech.vercel.app/favicon.png",
+          "sameAs": [
+            "https://br.pinterest.com/guiapettech/"
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header class="ml-header">
-        <div class="ml-header-container">
-            <div class="header-top">
-                <a href="#" class="ml-logo">🐾 GUIA PET TECH</a>
-                <div class="search-bar">
-                    <input type="text" id="search-input" placeholder="Buscar produtos, marcas e muito mais para seu pet...">
-                    <span class="search-icon">🔍</span>
+    <!-- CABEÇALHO + CATEGORIAS EM CONTAINER STICKY ÚNICO (SEM SOBREPOSIÇÃO NO MOBILE/DESKTOP) -->
+    <div class="sticky-header-group">
+        <!-- HEADER -->
+        <header class="ml-header">
+            <div class="ml-header-container">
+                <div class="header-top">
+                    <a href="/" class="ml-logo" aria-label="Guia Pet Tech - Página Inicial">🐾 GUIA PET TECH</a>
+                    <div class="search-bar">
+                        <input type="search" id="search-input" aria-label="Buscar produtos para cães e gatos" placeholder="Buscar produtos, categorias e acessórios para seu pet...">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                    </div>
+                </div>
+                <div class="header-bottom">
+                    <span>ℹ️ Curadoria independente para cães e gatos · Links de afiliado (sem custo extra para você)</span>
                 </div>
             </div>
-            <div class="header-bottom">
-                <span>📍 Envio para todo o Brasil · Frete grátis em milhares de produtos</span>
-            </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- MENU DE CATEGORIAS -->
-    <nav class="category-nav">
-        <div class="category-nav-container">
-            <ul class="category-list">
-                <li class="category-item active" data-category="all">
-                    <span>🏠 Todos</span>
-                </li>
-                <li class="category-item" data-category="caes">
-                    <span>🐶 Cães</span>
-                </li>
-                <li class="category-item" data-category="gatos">
-                    <span>🐱 Gatos</span>
-                </li>
-                <li class="category-item" data-category="conforto">
-                    <span>🛏️ Conforto</span>
-                </li>
-                <li class="category-item" data-category="brinquedos">
-                    <span>🎾 Brinquedos</span>
-                </li>
-                <li class="category-item" data-category="tecnologia">
-                    <span>🤖 Tecnologia Pet</span>
-                </li>
-            </ul>
-        </div>
-    </nav>
+        <!-- MENU DE CATEGORIAS -->
+        <nav class="category-nav" aria-label="Categorias de produtos">
+            <div class="category-nav-container">
+                <ul class="category-list">
+                    <li class="category-item active" data-category="all">
+                        <button type="button" class="category-btn">🏠 Todos</button>
+                    </li>
+                    <li class="category-item" data-category="caes">
+                        <button type="button" class="category-btn">🐶 Cães</button>
+                    </li>
+                    <li class="category-item" data-category="gatos">
+                        <button type="button" class="category-btn">🐱 Gatos</button>
+                    </li>
+                    <li class="category-item" data-category="conforto">
+                        <button type="button" class="category-btn">🛏️ Conforto</button>
+                    </li>
+                    <li class="category-item" data-category="brinquedos">
+                        <button type="button" class="category-btn">🎾 Brinquedos</button>
+                    </li>
+                    <li class="category-item" data-category="tecnologia">
+                        <button type="button" class="category-btn">🤖 Tecnologia Pet</button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
 
     <main class="main-container">
-        
+
+        <!-- TÍTULO PRINCIPAL (H1 SEMÂNTICO PARA SEO + TRANSPARÊNCIA DE AFILIADO) -->
+        <section class="page-intro">
+            <h1 class="page-main-title">Guia Pet Tech: Tecnologia, Conforto e Acessórios para Cães e Gatos</h1>
+            <p class="page-main-subtitle">Seleção organizada de itens práticos para a rotina do seu pet. <strong>Transparência:</strong> os links desta página são de afiliado — se você comprar através deles, o Guia Pet Tech pode receber uma comissão sem alterar o preço para você.</p>
+        </section>
+
         <!-- HERO SECTION COM BANNERS DUPLOS -->
         <section class="hero-section">
             <div class="hero-banners-container">
                 <!-- BANNER CÃES -->
                 <div class="hero-banner dog-banner">
-                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Produtos para Cães">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Seleção de acessórios e itens para cães" width="800" height="533">
                     <div class="hero-overlay">
                         <div class="hero-glass-box">
-                            <h2>Os melhores produtos para cães 🐶</h2>
-                            <p>Acessórios, tecnologia e conforto com entrega rápida.</p>
-                            <button class="hero-cta" data-target="caes">Ver Ofertas</button>
+                            <h2>Seleção prática para cães 🐶</h2>
+                            <p>Bebedouros, higiene, passeio e conforto reunidos em um só lugar.</p>
+                            <button type="button" class="hero-cta" data-target="caes">Ver Seleção Cães</button>
                         </div>
                     </div>
                 </div>
                 <!-- BANNER GATOS -->
                 <div class="hero-banner cat-banner">
-                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Produtos para Gatos">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Seleção de acessórios e gatificação para gatos" width="800" height="533">
                     <div class="hero-overlay">
                         <div class="hero-glass-box">
-                            <h2>Tudo para o conforto e diversão do seu gato 🐱</h2>
-                            <p>Produtos selecionados com ótimo custo-benefício.</p>
-                            <button class="hero-cta" data-target="gatos">Ver Ofertas</button>
+                            <h2>Conforto e gatificação para gatos 🐱</h2>
+                            <p>Arranhadores, tocas, caixas de areia e itens para o dia a dia felino.</p>
+                            <button type="button" class="hero-cta" data-target="gatos">Ver Seleção Gatos</button>
                         </div>
                     </div>
                 </div>
@@ -96,12 +147,9 @@
 
         <!-- CONTAINER DINÂMICO DE PRODUTOS -->
         <div id="product-area">
-            <!-- TÍTULO DINÂMICO DA SEÇÃO -->
             <h2 class="section-heading" id="section-title">Produtos em Destaque</h2>
-            
-            <!-- GRADE PRINCIPAL -->
             <div id="product-grid" class="marketplace-grid">
-                <!-- Preenchido via JavaScript (cards de produtos ou skeletons) -->
+                <!-- Preenchido via JavaScript -->
             </div>
         </div>
     </main>
@@ -112,38 +160,38 @@
             <!-- Coluna 1: Marca & Como Funciona -->
             <div class="footer-brand">
                 <h3>🐾 Guia Pet Tech</h3>
-                <p class="brand-desc">Sua vitrine de curadoria pet inteligente. Encontre soluções tecnológicas e ergonômicas selecionadas para melhorar o bem-estar do seu melhor amigo.</p>
+                <p class="brand-desc">Curadoria independente de acessórios, conforto e tecnologia pet para cães e gatos.</p>
                 <div class="footer-info-block">
                     <h4>COMO FUNCIONA</h4>
-                    <p>O Guia Pet Tech seleciona produtos para cães e gatos disponíveis nos principais marketplaces do Brasil, como Mercado Livre. Nosso objetivo é ajudar tutores a encontrarem produtos úteis, tecnológicos e confortáveis para seus pets.</p>
+                    <p>O Guia Pet Tech pesquisa e organiza produtos disponíveis em marketplaces parceiros, como o Mercado Livre. Não somos uma loja física ou virtual própria: ao clicar em um produto, você é direcionado para o marketplace responsável pela venda, preço e entrega.</p>
                 </div>
             </div>
-            
+
             <!-- Coluna 2: Políticas & Termos -->
             <div class="footer-col institutional-col">
                 <div class="footer-info-block">
-                    <h4>POLÍTICA DE PRIVACIDADE</h4>
-                    <p>Respeitamos sua privacidade. Alguns links podem gerar comissão através de programas de afiliados sem custo adicional ao usuário.</p>
+                    <h4>DIVULGAÇÃO DE AFILIADOS & PRIVACIDADE</h4>
+                    <p>Participamos de programas de afiliados. Ao clicar nos links indicados e concluir uma compra, podemos receber uma comissão sem nenhum custo adicional para você. Respeitamos sua privacidade e não coletamos dados pessoais sensíveis.</p>
                 </div>
                 <div class="footer-info-block" style="margin-top: 24px;">
                     <h4>TERMOS DE USO</h4>
-                    <p>O Guia Pet Tech atua como plataforma de curadoria de produtos pet. Preços e disponibilidade são de responsabilidade dos marketplaces parceiros.</p>
+                    <p>O Guia Pet Tech atua como curadoria informativa. Preços, condições de frete, estoque e especificações técnicas podem mudar sem aviso e são de inteira responsabilidade do vendedor/marketplace.</p>
                 </div>
             </div>
-            
+
             <!-- Coluna 3: Navegação rápida -->
             <div class="footer-col links-col">
                 <h4>CATEGORIAS</h4>
                 <ul class="footer-links">
-                    <li><a href="#" data-cat="all">🏠 Todos os Produtos</a></li>
-                    <li><a href="#" data-cat="caes">🐶 Seção Cães</a></li>
-                    <li><a href="#" data-cat="gatos">🐱 Seção Gatos</a></li>
-                    <li><a href="#" data-cat="conforto">🛏️ Camas & Conforto</a></li>
-                    <li><a href="#" data-cat="brinquedos">🎾 Brinquedos Pet</a></li>
-                    <li><a href="#" data-cat="tecnologia">🤖 Tecnologia Pet</a></li>
+                    <li><a href="#product-area" data-cat="all">🏠 Todos os Produtos</a></li>
+                    <li><a href="#product-area" data-cat="caes">🐶 Seção Cães</a></li>
+                    <li><a href="#product-area" data-cat="gatos">🐱 Seção Gatos</a></li>
+                    <li><a href="#product-area" data-cat="conforto">🛏️ Camas & Conforto</a></li>
+                    <li><a href="#product-area" data-cat="brinquedos">🎾 Brinquedos Pet</a></li>
+                    <li><a href="#product-area" data-cat="tecnologia">🤖 Tecnologia Pet</a></li>
                 </ul>
             </div>
-            
+
             <!-- Coluna 4: Autor / Contato -->
             <div class="footer-col author-col">
                 <h4>SOBRE O CURADOR</h4>
@@ -151,26 +199,27 @@
                     <img src="foto-josue.jpg" alt="Josué - Curador do Guia Pet Tech" class="author-img">
                     <div class="author-info">
                         <span class="author-name">Josué</span>
-                        <span class="author-role">Tech & Pet Enthusiast</span>
+                        <span class="author-role">Curadoria & Pesquisa Pet Tech</span>
                     </div>
                 </div>
-                <p class="author-desc">Focado em descobrir as melhores novidades que facilitam o cuidado diário de quem tanto amamos.</p>
-                
-                <h4 style="margin-top: 20px;">CONTATO & SOCIAL</h4>
+                <p class="author-desc">Organizando opções úteis e critérios de escolha para ajudar tutores a pesquisar melhor antes de comprar.</p>
+
+                <h4 style="margin-top: 20px;">PINTEREST OFICIAL</h4>
                 <ul class="footer-links">
-                    <li><a href="https://br.pinterest.com/guiapettech/?actingBusinessId=856317454056580444" target="_blank" rel="noopener noreferrer">📌 Pinterest Oficial</a></li>
+                    <li><a href="https://br.pinterest.com/guiapettech/" target="_blank" rel="noopener noreferrer">📌 Pinterest Oficial</a></li>
                 </ul>
             </div>
         </div>
-        
+
         <div class="footer-bottom">
-            <p>© 2026 Guia Pet Tech · Vitrine de Afiliados · Todos os direitos reservados</p>
-            <p style="opacity: 0.5; font-size: 0.7rem; margin-top: 4px;">Parceiro do Programa de Afiliados do Mercado Livre. O preço dos produtos não se altera ao utilizar nossos links.</p>
+            <p>© 2026 Guia Pet Tech · Curadoria com Links de Afiliado · Todos os direitos reservados</p>
+            <p style="opacity: 0.7; font-size: 0.72rem; margin-top: 4px;">Participante do Programa de Afiliados do Mercado Livre. Como afiliado, podemos ganhar comissões em compras qualificadas, sem custo extra para você.</p>
         </div>
     </footer>
 
     <!-- Scripts -->
-    <script src="assets/products.js?v=2.0"></script>
-    <script src="assets/scripts.js"></script>
+    <script src="assets/analytics.js?v=3.0"></script>
+    <script src="assets/products.js?v=3.0"></script>
+    <script src="assets/scripts.js?v=3.0"></script>
 </body>
 </html>

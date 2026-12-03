@@ -1,17 +1,54 @@
 document.addEventListener('DOMContentLoaded', () => {
-    renderProducts('all', '', true); // Inicia com skeleton loading
+    const initialState = readInitialUrlState();
+    applyActiveCategory(initialState.category);
+
+    const searchInput = document.getElementById('search-input');
+    if (searchInput && initialState.search) {
+        searchInput.value = initialState.search;
+    }
+
+    renderProducts(initialState.category, initialState.search);
     setupFilters();
     setupSearch();
     setupFooterLinks();
     setupHeroCTAs();
 });
 
+const escapeHTML = (str) => {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+};
+
+const readInitialUrlState = () => {
+    const params = new URLSearchParams(window.location.search);
+    const validCategories = ['all', 'caes', 'gatos', 'conforto', 'brinquedos', 'tecnologia'];
+    const catParam = (params.get('categoria') || 'all').toLowerCase();
+    const searchParam = (params.get('busca') || '').trim();
+    return {
+        category: validCategories.includes(catParam) ? catParam : 'all',
+        search: searchParam
+    };
+};
+
+const applyActiveCategory = (category) => {
+    const items = document.querySelectorAll('.category-item');
+    items.forEach(i => i.classList.remove('active'));
+    const target = document.querySelector(`.category-item[data-category="${category}"]`);
+    if (target) {
+        target.classList.add('active');
+    }
+};
+
 // Helper para traduzir chaves de categoria em títulos amigáveis
 const getCategoryTitle = (key) => {
-    const categoryNames = { 
-        all: 'Produtos em Destaque', 
-        caes: 'Produtos para Cães 🐶', 
-        gatos: 'Produtos para Gatos 🐱', 
+    const categoryNames = {
+        all: 'Produtos em Destaque',
+        caes: 'Produtos para Cães 🐶',
+        gatos: 'Produtos para Gatos 🐱',
         conforto: 'Conforto & Bem-Estar 🛏️',
         brinquedos: 'Brinquedos & Diversão 🎾',
         tecnologia: 'Tecnologia Pet 🤖'
@@ -24,128 +61,89 @@ const generateStarsHTML = (rating) => {
     const rounded = Math.round(rating);
     let stars = '';
     for (let i = 1; i <= 5; i++) {
-        if (i <= rounded) {
-            stars += '★';
-        } else {
-            stars += '☆';
-        }
+        stars += i <= rounded ? '★' : '☆';
     }
     return stars;
 };
 
-// Criação dinâmica de um Card de Produto (Estilo Marketplace de Alta Conversão)
+// Criação dinâmica de um Card de Produto com links reais <a href>
 const createProductCard = (product, index) => {
-    const card = document.createElement('div');
+    const card = document.createElement('article');
     card.className = 'ml-card';
-    card.style.animationDelay = `${index * 0.04}s`;
+    card.style.animationDelay = `${Math.min(index * 0.03, 0.3)}s`;
 
     const oldPrice = product.originalPrice || calculateOldPrice(product.price);
-    const badgeClass = product.badge ? product.badge.toLowerCase().replace(/\s+/g, '-').normalize("NFD").replace(/[\u0300-\u036f]/g, "") : '';
+    const badgeClass = product.badge
+        ? product.badge.toLowerCase().replace(/\s+/g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        : '';
+
+    const safeName = escapeHTML(product.name);
+    const safeLink = escapeHTML(product.link);
+    const safeImage = escapeHTML(product.image);
 
     card.innerHTML = `
-        <div class="card-img">
-            ${product.badge ? `<span class="card-badge ${badgeClass}">${product.badge}</span>` : ''}
-            <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=500&q=60';">
-        </div>
+        <a href="${safeLink}" target="_blank" rel="sponsored noopener noreferrer" class="card-img-link" aria-label="Ver ${safeName} no Mercado Livre">
+            <div class="card-img">
+                ${product.badge ? `<span class="card-badge ${badgeClass}">${escapeHTML(product.badge)}</span>` : ''}
+                <img src="${safeImage}" alt="${safeName}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=500&q=60';">
+            </div>
+        </a>
         <div class="card-content">
-            <div class="card-title">${product.name}</div>
+            <a href="${safeLink}" target="_blank" rel="sponsored noopener noreferrer" class="card-title-link">
+                <h3 class="card-title">${safeName}</h3>
+            </a>
             <div class="card-rating">
-                <span class="rating-stars">${generateStarsHTML(product.rating)}</span>
+                <span class="rating-stars" aria-hidden="true">${generateStarsHTML(product.rating)}</span>
                 <span class="rating-value">${product.rating.toFixed(1)}</span>
                 <span class="rating-count">(${product.reviewsCount} avaliações)</span>
             </div>
             <div class="card-price-row">
-                <span class="old-price">${oldPrice}</span>
-                <span class="new-price">${product.price}</span>
+                <span class="old-price">${escapeHTML(oldPrice)}</span>
+                <span class="new-price">${escapeHTML(product.price)}</span>
                 <span class="installments">em 10x de ${calculateInstallment(product.price)} sem juros</span>
             </div>
             ${product.freeShipping ? `
                 <div class="shipping-badge">🟢 Frete grátis</div>
                 <div class="delivery-info">🚚 Chega amanhã</div>
             ` : ''}
-            <button class="card-cta-btn">
+            <a href="${safeLink}" target="_blank" rel="sponsored noopener noreferrer" class="card-cta-btn">
                 <span>Ver no Mercado Livre</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" style="display:inline-block; vertical-align:middle;"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-            </button>
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true" style="display:inline-block; vertical-align:middle;"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </a>
         </div>
     `;
 
-    card.onclick = () => {
-        registrarClique(product.name);
-        window.open(product.link, '_blank');
-    };
+    card.querySelectorAll('a[href]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+            registrarClique(product, 'vitrine');
+        });
+    });
 
     return card;
 };
 
-// Renderiza o Skeleton Loading de forma suave
-const renderSkeleton = (filter, searchQuery) => {
+// Renderiza a grade ou seções de produtos instantaneamente (sem atraso artificial)
+const renderProducts = (filter = 'all', searchQuery = '') => {
     const container = document.getElementById('product-area');
     if (!container) return;
 
-    // Limpa a área
     container.innerHTML = '';
 
-    // Título temporário do Skeleton
-    const title = document.createElement('h2');
-    title.className = 'section-heading';
-    title.textContent = searchQuery ? `Buscando por "${searchQuery}"...` : 'Carregando ofertas exclusivas...';
-    container.appendChild(title);
-
-    // Grade do Skeleton
-    const grid = document.createElement('div');
-    grid.className = 'marketplace-grid';
-
-    for (let i = 0; i < 4; i++) {
-        const skeletonCard = document.createElement('div');
-        skeletonCard.className = 'skeleton-card pulse';
-        skeletonCard.innerHTML = `
-            <div class="skeleton-img"></div>
-            <div class="skeleton-title"></div>
-            <div class="skeleton-title short"></div>
-            <div class="skeleton-text"></div>
-            <div class="skeleton-price"></div>
-            <div class="skeleton-btn"></div>
-        `;
-        grid.appendChild(skeletonCard);
-    }
-
-    container.appendChild(grid);
-};
-
-// Renderiza a grade ou seções de produtos
-const renderProducts = (filter = 'all', searchQuery = '', triggerSkeleton = false) => {
-    const container = document.getElementById('product-area');
-    if (!container) return;
-
-    // Se solicitado, dispara o skeleton e agenda a renderização real
-    if (triggerSkeleton) {
-        renderSkeleton(filter, searchQuery);
-        setTimeout(() => {
-            renderProducts(filter, searchQuery, false);
-        }, 400); // 400ms para uma transição fluida
-        return;
-    }
-
-    container.innerHTML = '';
-
-    // Filtro por termo de busca
     const matchSearch = (p) => {
         if (!searchQuery) return true;
         const q = searchQuery.toLowerCase();
         return p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
     };
 
-    // Caso 1: Usuário digitou busca OU selecionou filtro específico (Exibe grade única)
     if (searchQuery || filter !== 'all') {
         let filtered = products.filter(matchSearch);
-        
+
         if (filter !== 'all') {
             filtered = filtered.filter(p => p.categories.includes(filter));
         }
 
         const titleText = searchQuery ? `Resultados para "${searchQuery}"` : getCategoryTitle(filter);
-        
+
         const heading = document.createElement('h2');
         heading.className = 'section-heading';
         heading.textContent = titleText;
@@ -161,16 +159,13 @@ const renderProducts = (filter = 'all', searchQuery = '', triggerSkeleton = fals
 
         const grid = document.createElement('div');
         grid.className = 'marketplace-grid';
-        
+
         filtered.forEach((product, index) => {
             grid.appendChild(createProductCard(product, index));
         });
-        
+
         container.appendChild(grid);
-    } 
-    // Caso 2: Filtro é "Todos" e não há busca (Exibe seções separadas de categoria)
-    else {
-        // Seções padrão solicitadas pelo usuário (não mistura cães e gatos)
+    } else {
         const sectionsData = [
             { id: 'caes', title: 'Produtos para Cães 🐶', filterKey: 'caes' },
             { id: 'gatos', title: 'Produtos para Gatos 🐱', filterKey: 'gatos' },
@@ -225,8 +220,8 @@ const setupSearch = () => {
         debounceTimer = setTimeout(() => {
             const active = document.querySelector('.category-item.active');
             const cat = active ? active.dataset.category : 'all';
-            renderProducts(cat, e.target.value, false); // Sem skeleton para busca digitada (UX instantânea)
-        }, 250);
+            renderProducts(cat, e.target.value.trim());
+        }, 180);
     });
 };
 
@@ -235,14 +230,17 @@ const setupFilters = () => {
     const items = document.querySelectorAll('.category-item');
     items.forEach(item => {
         item.addEventListener('click', () => {
-            items.forEach(i => i.classList.remove('active'));
-            item.classList.add('active');
-            
-            // Limpa busca ao trocar de categoria principal para melhor fluxo de UX
+            const category = item.dataset.category;
+            applyActiveCategory(category);
+
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
 
-            renderProducts(item.dataset.category, '', true); // Dispara o skeleton
+            renderProducts(category, '');
+
+            if (typeof window.trackSiteEvent === 'function') {
+                window.trackSiteEvent('filter_category', { category });
+            }
         });
     });
 };
@@ -252,26 +250,17 @@ const setupHeroCTAs = () => {
     document.querySelectorAll('.hero-cta').forEach(btn => {
         btn.addEventListener('click', () => {
             const targetCat = btn.dataset.target;
-            const items = document.querySelectorAll('.category-item');
-            
-            items.forEach(i => i.classList.remove('active'));
-            const targetNavItem = document.querySelector(`[data-category="${targetCat}"]`);
-            if (targetNavItem) {
-                targetNavItem.classList.add('active');
-            }
+            applyActiveCategory(targetCat);
 
-            // Limpa barra de busca
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
 
-            // Scroll suave até a área de produtos
+            renderProducts(targetCat, '');
+
             const productArea = document.getElementById('product-area');
             if (productArea) {
                 productArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-
-            // Renderiza com skeleton loading
-            renderProducts(targetCat, '', true);
         });
     });
 };
@@ -282,30 +271,22 @@ const setupFooterLinks = () => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const cat = link.dataset.cat;
-            const items = document.querySelectorAll('.category-item');
-            
-            items.forEach(i => i.classList.remove('active'));
-            const target = document.querySelector(`[data-category="${cat}"]`);
-            if (target) {
-                target.classList.add('active');
-            }
+            applyActiveCategory(cat);
 
-            // Limpa barra de busca
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
 
-            // Scroll suave
+            renderProducts(cat, '');
+
             const productArea = document.getElementById('product-area');
             if (productArea) {
                 productArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-
-            renderProducts(cat, '', true); // Dispara o skeleton
         });
     });
 };
 
-// Cálculos automáticos de preço
+// Cálculos automáticos de preço (serão substituídos na Fase 2 por aviso de preço atualizado na loja)
 const calculateInstallment = (priceString) => {
     const num = parseFloat(priceString.replace('R$', '').replace(/\./g, '').replace(',', '.').trim());
     return `R$ ${(num / 10).toFixed(2).replace('.', ',')}`;
@@ -317,6 +298,8 @@ const calculateOldPrice = (priceString) => {
 };
 
 // Analytics / Registro de Conversão
-const registrarClique = (productName) => {
-    console.log(`[Guia Pet Tech] Clique Afiliado: ${productName} | ${new Date().toISOString()}`);
+const registrarClique = (product, placement = 'vitrine', store = 'Mercado Livre') => {
+    if (typeof window.trackAffiliateClick === 'function') {
+        window.trackAffiliateClick(product, placement, store);
+    }
 };
