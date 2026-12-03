@@ -918,3 +918,415 @@ body {
         height: 380px;
     }
 }
+
+
+/* ====== FASE 2: CARDS HONESTOS, MULTI-LOJA, MODAL & TRANSPARÊNCIA ====== */
+.ml-card {
+    cursor: default;
+}
+
+.card-img-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.card-title-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+}
+
+.card-title-trigger:hover .card-title {
+    color: var(--ml-blue);
+}
+
+/* Badges funcionais honestos (sem alegação não verificada) */
+.card-badge.higiene {
+    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+}
+.card-badge.gatificacao {
+    background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+}
+.card-badge.transporte {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+}
+.card-badge.brinquedos {
+    background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);
+}
+.card-badge.passeio,
+.card-badge.banho--cuidado,
+.card-badge.banho-e-cuidado {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+}
+
+.card-desc {
+    font-size: 0.82rem;
+    color: var(--ml-text-light);
+    line-height: 1.48;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-live-price-box {
+    margin-top: auto;
+    margin-bottom: 12px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+}
+
+.live-price-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ml-text-dark);
+    margin-bottom: 2px;
+}
+
+.live-price-sub {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ml-text-light);
+    line-height: 1.35;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-cta-btn.store-amazon {
+    background: #232F3E;
+}
+.card-cta-btn.store-amazon:hover {
+    background: #131921;
+}
+
+.card-cta-btn.store-shopee {
+    background: #EE4D2D;
+}
+.card-cta-btn.store-shopee:hover {
+    background: #D73211;
+}
+
+.card-details-btn {
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--ml-text-medium);
+    border: 1px solid var(--ml-gray-light);
+    border-radius: var(--radius-md);
+    font-family: var(--primary-font);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.card-details-btn:hover {
+    border-color: var(--ml-blue);
+    color: var(--ml-blue);
+    background: rgba(52, 131, 250, 0.04);
+}
+
+.card-affiliate-hint {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--ml-text-light);
+}
+
+/* ====== SEÇÃO TRANSPARÊNCIA & PINTEREST ====== */
+.trust-pinterest-section {
+    margin: 48px 0 16px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+}
+
+.trust-box,
+.pinterest-box {
+    background: var(--ml-white);
+    border: 1px solid var(--ml-gray-light);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.trust-box h2 {
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--ml-text-dark);
+    margin-bottom: 10px;
+}
+
+.trust-box p {
+    font-size: 0.9rem;
+    color: var(--ml-text-medium);
+    line-height: 1.6;
+}
+
+.trust-disclosure-line {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ml-gray-light);
+    font-size: 0.84rem !important;
+    color: var(--ml-text-light) !important;
+}
+
+.pinterest-box {
+    background: linear-gradient(135deg, #0A192F 0%, #162B4D 100%);
+    color: var(--ml-white);
+    border-color: #1E293B;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pinterest-pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #0A192F;
+    background: var(--ml-yellow);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.pinterest-box h3 {
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ml-white);
+}
+
+.pinterest-box p {
+    font-size: 0.88rem;
+    color: #CBD5E1;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.pinterest-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 10px 18px;
+    background: #E60023;
+    color: var(--ml-white);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.pinterest-cta-btn:hover {
+    background: #C4001D;
+    transform: translateY(-2px);
+}
+
+/* ====== MODAL DE DETALHES E CHECKLIST ====== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.product-modal {
+    background: var(--ml-white);
+    border-radius: var(--radius-lg);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+    padding: 28px;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--ml-gray-light);
+    background: var(--ml-white);
+    color: var(--ml-text-dark);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.modal-close-btn:hover {
+    background: #F1F5F9;
+    border-color: var(--ml-text-light);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.modal-img-wrap {
+    background: #F8FAFC;
+    border: 1px solid var(--ml-gray-light);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.modal-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ml-blue);
+    background: rgba(52, 131, 250, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    font-family: var(--heading-font);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--ml-text-dark);
+    line-height: 1.3;
+    margin-bottom: 10px;
+    padding-right: 28px;
+}
+
+.modal-desc {
+    font-size: 0.9rem;
+    color: var(--ml-text-medium);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.modal-checklist {
+    background: #F8FAFC;
+    border: 1px solid var(--ml-gray-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.modal-checklist h4 {
+    font-family: var(--heading-font);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ml-text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-checklist ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-checklist li {
+    font-size: 0.82rem;
+    color: var(--ml-text-medium);
+    line-height: 1.45;
+}
+
+.modal-editorial-note {
+    font-size: 0.76rem;
+    color: var(--ml-text-light);
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    line-height: 1.45;
+}
+
+.modal-offers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-affiliate-disclaimer {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--ml-text-light);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .trust-pinterest-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .trust-box,
+    .pinterest-box {
+        padding: 20px;
+    }
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .modal-img-wrap {
+        max-height: 220px;
+        aspect-ratio: auto;
+    }
+    .modal-img-wrap img {
+        max-height: 185px;
+    }
+    .product-modal {
+        padding: 20px;
+    }
+}

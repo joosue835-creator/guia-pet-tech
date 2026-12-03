@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="assets/styles.css?v=3.0">
+    <link rel="stylesheet" href="assets/styles.css?v=3.1">
     <link rel="icon" type="image/png" href="favicon.png">
 
     <!-- Vercel Web Analytics (ativo automaticamente após habilitar na aba Analytics da Vercel) -->
@@ -152,7 +152,32 @@
                 <!-- Preenchido via JavaScript -->
             </div>
         </div>
+
+        <!-- TRANSPARÊNCIA DE CURADORIA & PINTEREST -->
+        <section class="trust-pinterest-section" aria-label="Metodologia de curadoria e Pinterest Oficial">
+            <div class="trust-box">
+                <h2>Como funciona a curadoria do Guia Pet Tech</h2>
+                <p>Organizamos opções disponíveis em marketplaces parceiros com foco em utilidade prática para a rotina de cães e gatos. <strong>Não inventamos testes nem fixamos preços aqui:</strong> valores, frete, disponibilidade e avaliações de compradores mudam todos os dias e devem ser conferidos diretamente na página oficial da loja.</p>
+                <p class="trust-disclosure-line"><strong>Transparência:</strong> ao comprar pelos links indicados neste site, podemos receber uma comissão de afiliado sem nenhum custo adicional para você.</p>
+            </div>
+            <div class="pinterest-box">
+                <span class="pinterest-pill">📌 PINTEREST OFICIAL</span>
+                <h3>Salve ideias e novidades Pet Tech</h3>
+                <p>Acompanhe nossas seleções visuais de gatificação, hidratação e acessórios práticos no Pinterest para consultar quando precisar.</p>
+                <a href="https://br.pinterest.com/guiapettech/" target="_blank" rel="noopener noreferrer" class="pinterest-cta-btn">Seguir @guiapettech no Pinterest →</a>
+            </div>
+        </section>
     </main>
+
+    <!-- MODAL DE RESUMO E CHECKLIST DO PRODUTO -->
+    <div id="product-modal-backdrop" class="modal-backdrop" hidden>
+        <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+            <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Fechar detalhes do produto">✕</button>
+            <div id="modal-body-content" class="modal-body-content">
+                <!-- Preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
 
     <!-- FOOTER PREMIUM -->
     <footer class="site-footer">
@@ -218,8 +243,8 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="assets/analytics.js?v=3.0"></script>
-    <script src="assets/products.js?v=3.0"></script>
-    <script src="assets/scripts.js?v=3.0"></script>
+    <script src="assets/analytics.js?v=3.1"></script>
+    <script src="assets/products.js?v=3.1"></script>
+    <script src="assets/scripts.js?v=3.1"></script>
 </body>
 </html>

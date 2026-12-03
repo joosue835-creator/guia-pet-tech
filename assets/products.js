@@ -1,272 +1,325 @@
 /**
- * BANCO DE DADOS DE PRODUTOS - GUIA PET TECH (MERCADO LIVRE OFFICIAL DATA)
- * 
- * Produtos reais com imagens oficiais extraídas diretamente do marketplace.
- * Caminhos de imagens calibrados para exatidão milimétrica com o sistema de arquivos.
+ * CATÁLOGO DE CURADORIA - GUIA PET TECH
+ *
+ * Estrutura preparada para múltiplos marketplaces (Mercado Livre, Amazon, Shopee).
+ * Preços, frete, prazo e avaliações mudam constantemente nas lojas e NÃO são
+ * fixados aqui — o usuário consulta os valores em tempo real no anúncio oficial.
+ *
+ * Para adicionar outra loja em um produto, basta incluir um novo objeto em `offers`:
+ *   { store: "Amazon", url: "https://amzn.to/SEU_LINK" }
+ *   { store: "Shopee", url: "https://s.shopee.com.br/SEU_LINK" }
  */
 
+const buyerChecklists = {
+    hidratacao: [
+        "Confirme no anúncio a capacidade do reservatório e se o modelo atende ao porte/quantidade de pets.",
+        "Verifique a disponibilidade e o valor de refis de filtro de carvão ativado compatíveis.",
+        "Para fontes elétricas, confira voltagem/fonte USB e comentários recentes sobre ruído e facilidade de limpeza."
+    ],
+    higiene_caes: [
+        "Confira as dimensões do tapete em centímetros e a quantidade exata de unidades no pacote.",
+        "Verifique nas avaliações recentes a capacidade de absorção e se possui fitas adesivas de fixação.",
+        "Calcule o custo por unidade considerando o frete para o seu CEP."
+    ],
+    higiene_gatos: [
+        "Verifique o peso líquido do pacote, o tipo de grão e as recomendações de descarte do fabricante.",
+        "Para kits com bandeja, confira as dimensões da caixa em relação ao tamanho do seu gato adulto.",
+        "Leia avaliações recentes sobre controle de odor, formação de torrões e poeira."
+    ],
+    passeio: [
+        "Meça o tórax e o pescoço do seu pet e compare com a tabela de medidas do anúncio antes de escolher o tamanho.",
+        "Confira o tipo de fecho, regulagens e o material das costuras e argolas.",
+        "Verifique nas avaliações recentes se a modelagem costuma ser justa ou folgada."
+    ],
+    transporte: [
+        "Confirme as dimensões internas, ventilação e o limite de peso informado pelo fabricante.",
+        "Verifique o sistema de trava da porta/zíper e a facilidade de higienização.",
+        "Para viagens aéreas ou de ônibus, confirme antes as exigências da companhia."
+    ],
+    brinquedos: [
+        "Verifique se o tamanho e o material são indicados para o porte e a intensidade de mordida do seu pet.",
+        "Supervisione o uso inicial e substitua o brinquedo se houver desgaste ou partes soltas.",
+        "Confira avaliações recentes de tutores com pets de porte parecido."
+    ],
+    gatificacao: [
+        "Confira todas as dimensões montadas e o peso suportado informado pelo fabricante.",
+        "Para nichos e prateleiras de parede, verifique se buchas e parafusos acompanham o kit e são compatíveis com sua parede.",
+        "Leia avaliações recentes sobre acabamento, estabilidade e facilidade de montagem."
+    ],
+    conforto: [
+        "Compare as medidas internas com o tamanho do seu pet deitado confortavelmente.",
+        "Verifique se a capa ou almofada é removível e lavável.",
+        "Confira o tipo de tecido e comentários recentes sobre enchimento e acabamento."
+    ],
+    banho: [
+        "Verifique a indicação de idade/espécie no rótulo (cães ou gatos — nunca use produto canino em gatos sem orientação veterinária).",
+        "Confira validade, modo de uso e composição informados no anúncio.",
+        "Em caso de pele sensível ou infestação intensa, consulte um médico-veterinário."
+    ]
+};
+
 const products = [
-    // --- PRODUTOS PARA CÃES (Novos itens de Afiliados - Imagens Pet) ---
+    // --- PRODUTOS PARA CÃES ---
     {
         id: 1,
+        slug: "tapete-higienico-espaco-de-bicho-50-unidades",
         name: "Tapete Higiênico Espaço De Bicho 50 Unidades",
-        price: "R$ 61,90",
-        originalPrice: "R$ 79,90",
         image: "Imagens Pet/Tapete Higienico Espaço De Bicho 50 Unidades.webp",
         link: "https://meli.la/2kt4iRm",
-        badge: "Mais Vendido",
-        rating: 4.8,
-        reviewsCount: 342,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/2kt4iRm", primary: true }
+        ],
+        tag: "Higiene",
+        checklistType: "higiene_caes",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "conforto"],
-        description: "Tapete higiênico de alta absorção com atrativo canino. Mantém as patinhas do seu cão secas e evita odores indesejados na sua casa."
+        description: "Tapete higiênico de alta absorção com atrativo canino, pensado para manter as patinhas secas e ajudar no controle de odores no dia a dia."
     },
     {
         id: 2,
+        slug: "bebedouro-caes-gatos-pelo-longo-2-litros-filtro-carvao",
         name: "Bebedouro Cães Gatos Pelo Longo 2 Litros Filtro De Carvão Verde",
-        price: "R$ 69,90",
-        originalPrice: "R$ 89,90",
         image: "Imagens Pet/Bebedouro Cães Gatos Pelo Longo 2 Litros Filtro De Carvao Cor Verde.webp",
         link: "https://meli.la/2BjmLXo",
-        badge: "Destaque",
-        rating: 4.7,
-        reviewsCount: 156,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/2BjmLXo", primary: true }
+        ],
+        tag: "Tecnologia Pet",
+        checklistType: "hidratacao",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "tecnologia"],
-        description: "Bebedouro automático com sistema de boia flutuante que evita que cães e gatos de pelo longo molhem a barba ou o rosto ao beber água."
+        description: "Bebedouro com capacidade de 2 litros, filtro de carvão e sistema de disco/boia flutuante projetado para reduzir respingos e evitar que pets de pelo longo molhem o focinho ao beber água."
     },
     {
         id: 3,
+        slug: "coleira-peitoral-colete-refletivo-guia-azul-p",
         name: "Coleira Peitoral Colete Refletivo + Guia Azul Top Reflexível P",
-        price: "R$ 39,90",
-        originalPrice: "R$ 49,90",
         image: "Imagens Pet/coleira-peitoral-azul.webp",
         link: "https://meli.la/15dHgP7",
-        badge: "Mais Procurado",
-        rating: 4.8,
-        reviewsCount: 215,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/15dHgP7", primary: true }
+        ],
+        tag: "Passeio",
+        checklistType: "passeio",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "conforto"],
-        description: "Peitoral tipo colete super confortável, feito em tecido respirável com faixas refletivas de alta visibilidade para passeios noturnos seguros."
+        description: "Peitoral modelo colete tamanho P acompanhado de guia, com tecido respirável e faixas refletivas voltadas para maior visibilidade em passeios noturnos."
     },
     {
         id: 4,
+        slug: "shampoo-antiparasitario-world-500ml",
         name: "Shampoo Para Cães Antiparasitário Antipulgas Carrapato World 500ml",
-        price: "R$ 24,90",
-        originalPrice: "R$ 32,90",
         image: "Imagens Pet/Shampoo Para Cães Antiparasitário Antipulgas Carrapato 500ml World Veterinaria.webp",
         link: "https://meli.la/1CN6529",
-        badge: "Destaque",
-        rating: 4.6,
-        reviewsCount: 88,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/1CN6529", primary: true }
+        ],
+        tag: "Banho & Cuidado",
+        checklistType: "banho",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "conforto"],
-        description: "Fórmula antiparasitária altamente eficaz no combate e controle de pulgas, carrapatos e sarnas. Promove limpeza profunda e brilho aos pelos."
+        description: "Shampoo antiparasitário de uso veterinário (500 ml) indicado para cães no auxílio ao controle de pulgas e carrapatos durante o banho."
     },
     {
         id: 5,
+        slug: "tapete-higienico-sanol-dog-60x80-30-unidades",
         name: "Tapete Higiênico Sanol Dog 60x80cm 30 Unidades",
-        price: "R$ 79,90",
-        originalPrice: "R$ 99,90",
         image: "Imagens Pet/Tapete higiênico Sanol Dog 60x80cm 30 unidades.webp",
         link: "https://meli.la/1bs1UTq",
-        badge: "Mais Vendido",
-        rating: 4.9,
-        reviewsCount: 512,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/1bs1UTq", primary: true }
+        ],
+        tag: "Higiene",
+        checklistType: "higiene_caes",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "conforto"],
-        description: "Tapete super absorvente Sanol Dog com gel de secagem rápida e inibidor de odores. Possui barreiras antivazamento e fitas de fixação adesivas."
+        description: "Pacote com 30 tapetes higiênicos Sanol Dog no tamanho 60x80 cm, com gel absorvente, barreiras antivazamento e fitas adesivas de fixação."
     },
     {
         id: 6,
+        slug: "fonte-bebedouro-gato-caes-pet-1-8l-filtro-rosa",
         name: "Fonte Bebedouro Gato Cães Pet 1,8L com Filtro Rosa",
-        price: "R$ 59,90",
-        originalPrice: "R$ 79,90",
         image: "Imagens Pet/Fonte Bebedouro Gato Cães Pet 1,8L com Filtro; Cor Rosa.webp",
         link: "https://meli.la/12s85ZA",
-        badge: "Lançamento",
-        rating: 4.8,
-        reviewsCount: 144,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/12s85ZA", primary: true }
+        ],
+        tag: "Tecnologia Pet",
+        checklistType: "hidratacao",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "tecnologia"],
-        description: "Fonte de água corrente com filtro de carvão ativado e fluxo ajustável. Estimula o pet a beber mais água fresca, purificada e oxigenada."
+        description: "Fonte de água corrente de 1,8 litro com filtro de carvão ativado, pensada para manter a água circulando e incentivar a hidratação diária de cães e gatos."
     },
     {
         id: 7,
+        slug: "mordedor-tridimensional-4-dogs-nylon-p",
         name: "Mordedor Tridimensional Brinquedo 4 Dogs Nylon Para Cães P",
-        price: "R$ 39,90",
-        originalPrice: "R$ 49,90",
         image: "Imagens Pet/Mordedor Tridimensional Brinquedo 4 Dogs Nylon Para Cães P.webp",
         link: "https://meli.la/12A3ucj",
-        badge: "Lançamento",
-        rating: 4.7,
-        reviewsCount: 92,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/12A3ucj", primary: true }
+        ],
+        tag: "Brinquedos",
+        checklistType: "brinquedos",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "brinquedos"],
-        description: "Brinquedo tridimensional de nylon maciço atóxico ultra-resistente. Satisfaz o desejo natural de roer, limpando dentes e massageando gengivas."
+        description: "Mordedor tridimensional em nylon atóxico para cães de porte pequeno (P), desenvolvido para enriquecimento ambiental e alívio do instinto de roer."
     },
     {
         id: 8,
+        slug: "caixa-de-transporte-n1-pequeno-porte",
         name: "Caixa De Transporte Cachorro Gato Coelho N1 Pequeno Porte",
-        price: "R$ 39,90",
-        originalPrice: "R$ 49,90",
         image: "Imagens Pet/Caixa De Transporte Cachorro Gato Coelho N1 Pequeno Porte.webp",
         link: "https://meli.la/22CLigo",
-        badge: "Destaque",
-        rating: 4.8,
-        reviewsCount: 188,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/22CLigo", primary: true }
+        ],
+        tag: "Transporte",
+        checklistType: "transporte",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "conforto"],
-        description: "Caixa de transporte N1 super segura, leve e ventilada. Projetada para viagens aéreas, terrestres e visitas veterinárias de pequenos pets de até 6kg."
+        description: "Caixa de transporte tamanho N1 com aberturas de ventilação, voltada para deslocamentos cotidianos e idas ao veterinário de pets de pequeno porte."
     },
 
-    // --- PRODUTOS PARA GATOS (Novos itens de Afiliados - Imagens Gatos) ---
+    // --- PRODUTOS PARA GATOS ---
     {
         id: 9,
+        slug: "areia-sanitaria-biodegradavel-meau-4kg",
         name: "Areia Sanitária Biodegradável Meau 4kg",
-        price: "R$ 70,90",
-        originalPrice: "R$ 89,90",
         image: "Imagens Gatos/Areia Sanitaria Biodegradável Meau 4kg.webp",
         link: "https://meli.la/2dwYhaW",
-        badge: "Mais Vendido",
-        rating: 4.8,
-        reviewsCount: 124,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/2dwYhaW", primary: true }
+        ],
+        tag: "Higiene",
+        checklistType: "higiene_gatos",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Areia sanitária biodegradável de mandioca e milho Meau. Máxima absorção, torrão firme instantâneo de fácil descarte no vaso sanitário."
+        description: "Areia sanitária biodegradável à base de mandioca e milho em embalagem de 4 kg, formulada para formação de torrões firmes e limpeza prática da bandeja."
     },
     {
         id: 10,
+        slug: "caixa-de-areia-com-acessorios-areia-4kg",
         name: "Caixa De Areia com Acessórios + Areia Higiênica 4kg",
-        price: "R$ 64,90",
-        originalPrice: "R$ 79,90",
         image: "Imagens Gatos/caixa-de-areia-acessorios.webp",
         link: "https://meli.la/1BuC7wm",
-        badge: "Destaque",
-        rating: 4.7,
-        reviewsCount: 96,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/1BuC7wm", primary: true }
+        ],
+        tag: "Higiene",
+        checklistType: "higiene_gatos",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Kit completo higiênico para gatos. Acompanha bandeja de areia resistente, pá de limpeza, comedouro, bebedouro e areia de 4kg."
+        description: "Kit inicial para rotina de higiene felina que reúne bandeja sanitária, pá coletora, comedouro, bebedouro e pacote de areia higiênica de 4 kg."
     },
     {
         id: 11,
+        slug: "arranhador-poste-brinquedo-duplo-gatos",
         name: "Arranhador Para Gatos Poste Com Brinquedo Duplo",
-        price: "R$ 39,90",
-        originalPrice: "R$ 49,90",
         image: "Imagens Gatos/Arranhador Para Gatos Poste Com Brinquedo Duplo.webp",
         link: "https://meli.la/25EPEuA",
-        badge: "Destaque",
-        rating: 4.6,
-        reviewsCount: 78,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/25EPEuA", primary: true }
+        ],
+        tag: "Gatificação",
+        checklistType: "gatificacao",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Arranhador tipo poste revestido em sisal natural com base macia em pelúcia. Inclui brinquedo duplo com bolinhas para diversão do seu gato."
+        description: "Arranhador em formato de poste revestido em sisal com base em pelúcia e brinquedo duplo com bolinhas, ajudando a direcionar o hábito natural de arranhar."
     },
     {
         id: 12,
+        slug: "caminha-tenda-cabana-toca-iglu-gatos-40cm",
         name: "Caminha Tenda Luxo Cabana Toca Para Gatos Iglu 40cm",
-        price: "R$ 69,90",
-        originalPrice: "R$ 89,90",
         image: "Imagens Gatos/Caminha Tenda Luxo Cabana Toca Para Gatos Iglu 40cm.webp",
         link: "https://meli.la/19TCRpE",
-        badge: "Mais Vendido",
-        rating: 4.9,
-        reviewsCount: 168,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/19TCRpE", primary: true }
+        ],
+        tag: "Conforto",
+        checklistType: "conforto",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Caminha iglu 2 em 1 super luxuosa e aconchegante para gatos de até 7kg. Possui almofada interna removível e base impermeável."
+        description: "Caminha tipo iglu 2 em 1 de 40 cm com almofada interna removível e base impermeável, ideal para gatos que preferem descansar em locais fechados e protegidos."
     },
     {
         id: 13,
+        slug: "bolsa-transporte-mochila-astronauta-rosa",
         name: "Bolsa Transporte Gato Cachorro Mochila Astronauta Rosa",
-        price: "R$ 99,90",
-        originalPrice: "R$ 129,90",
         image: "Imagens Gatos/Bolsa Gato Cachorro Transparente Transporte Mochila Cor Rosa.webp",
         link: "https://meli.la/2zq1oRX",
-        badge: "Destaque",
-        rating: 4.8,
-        reviewsCount: 204,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/2zq1oRX", primary: true }
+        ],
+        tag: "Transporte",
+        checklistType: "transporte",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Mochila de transporte transparente estilo astronauta. Possui visor bolha panorâmico, múltiplos respiros de ar e alças confortáveis para passeio seguro."
+        description: "Mochila de transporte com visor frontal transparente estilo astronauta, respiros laterais e alças para levar gatos ou cães pequenos com praticidade."
     },
     {
         id: 14,
+        slug: "kit-3-abacate-brinquedo-gato-catnip",
         name: "Kit 3 Abacate Brinquedo Para Gato Com Bola Catnip",
-        price: "R$ 29,90",
-        originalPrice: "R$ 39,90",
         image: "Imagens Gatos/Kit 3 Abacate Brinquedo Para Gato Com Bola Catnip Removível.webp",
         link: "https://meli.la/2etMFXY",
-        badge: "Lançamento",
-        rating: 4.7,
-        reviewsCount: 54,
-        freeShipping: false,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/2etMFXY", primary: true }
+        ],
+        tag: "Brinquedos",
+        checklistType: "brinquedos",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "brinquedos"],
-        description: "Kit com 3 brinquedos interativos em formato de abacate. Possui bolinha giratória de catnip 100% natural e fita adesiva para fixação na parede."
+        description: "Kit com 3 brinquedos em formato de abacate com bola giratória de catnip e fixação adesiva para paredes ou superfícies lisas."
     },
     {
         id: 15,
+        slug: "playground-gatos-9-pecas-prateleira-nicho-mdf",
         name: "Playground Gatos 9pç Prateleira Nicho MDF Montado",
-        price: "R$ 139,90",
-        originalPrice: "R$ 179,90",
         image: "Imagens Gatos/Playground Gatos 9pç Prateleira Nicho Montado Frente Moderna.webp",
         link: "https://meli.la/1NdS5TK",
-        badge: "Destaque",
-        rating: 4.8,
-        reviewsCount: 112,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/1NdS5TK", primary: true }
+        ],
+        tag: "Gatificação",
+        checklistType: "gatificacao",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Playground de gatificação com 9 peças em MDF de alta resistência. Inclui nicho aconchegante, prateleiras antiderrapantes e degraus para escalada."
+        description: "Conjunto de gatificação de parede com 9 peças em MDF, reunindo nicho, prateleiras e degraus para verticalizar o ambiente de gatos em casa ou apartamento."
     },
     {
         id: 16,
+        slug: "casa-para-gatos-2-andares-3-pisos-condominio",
         name: "Casa Para Gatos 2 Andares 3 Pisos Condomínio Premium",
-        price: "R$ 149,90",
-        originalPrice: "R$ 189,90",
         image: "Imagens Gatos/D_NQ_NP_2X_632251-CBT100861902920_122025-F.webp",
         link: "https://meli.la/23Pdtrg",
-        badge: "Lançamento",
-        rating: 4.8,
-        reviewsCount: 42,
-        freeShipping: true,
+        offers: [
+            { store: "Mercado Livre", url: "https://meli.la/23Pdtrg", primary: true }
+        ],
+        tag: "Gatificação",
+        checklistType: "gatificacao",
         type: "physical",
         targetPet: "gatos",
         categories: ["gatos", "conforto"],
-        description: "Condomínio de luxo com 2 andares e 3 pisos para gatos. Estrutura espaçosa e aconchegante com arranhadores e nichos para múltiplos felinos."
+        description: "Estrutura vertical tipo condomínio com 2 andares e 3 níveis de descanso e observação, pensada para casas com um ou mais gatos."
     }
 ];
 
 if (typeof module !== 'undefined') {
-    module.exports = products;
+    module.exports = { products, buyerChecklists };
 }
