@@ -1,33 +1,99 @@
 /**
- * Configuração de Analytics - Guia Pet Tech
+ * Configuração de Analytics & Aviso de Cookies (LGPD) - Guia Pet Tech
  *
- * Para ativar o Google Analytics 4 (GA4):
- * Substitua ga4MeasurementId por seu ID real no formato "G-XXXXXXXXXX".
- * O Vercel Web Analytics é carregado automaticamente via /_vercel/insights/script.js.
+ * - Google Analytics 4 (GA4): carregado após consentimento de cookies de medição.
+ * - Vercel Web Analytics: carregado via /_vercel/insights/script.js.
  */
 (function () {
+    const CONSENT_KEY = "gpt_cookie_consent";
     const GPT_ANALYTICS_CONFIG = {
-        ga4MeasurementId: "", // Ex.: "G-XXXXXXXXXX" (preencher após criar propriedade no GA4)
+        ga4MeasurementId: "G-CCWJ1JHDDP",
         debug: window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     };
 
     window.GPT_ANALYTICS_CONFIG = GPT_ANALYTICS_CONFIG;
+    let gaLoaded = false;
 
-    // Carrega gtag.js automaticamente quando um ID real de GA4 estiver configurado
-    if (GPT_ANALYTICS_CONFIG.ga4MeasurementId && /^G-[A-Z0-9]+$/i.test(GPT_ANALYTICS_CONFIG.ga4MeasurementId)) {
+    function loadGA4() {
+        if (gaLoaded) return;
+        const id = GPT_ANALYTICS_CONFIG.ga4MeasurementId;
+        if (!id || !/^G-[A-Z0-9]+$/i.test(id)) return;
+
+        gaLoaded = true;
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () {
             window.dataLayer.push(arguments);
         };
         window.gtag("js", new Date());
-        window.gtag("config", GPT_ANALYTICS_CONFIG.ga4MeasurementId, {
+        window.gtag("config", id, {
             anonymize_ip: true
         });
 
         const script = document.createElement("script");
         script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GPT_ANALYTICS_CONFIG.ga4MeasurementId);
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
         document.head.appendChild(script);
+    }
+
+    function getConsent() {
+        try {
+            return window.localStorage.getItem(CONSENT_KEY);
+        } catch (_) {
+            return null;
+        }
+    }
+
+    window.setCookieConsent = function (value) {
+        try {
+            window.localStorage.setItem(CONSENT_KEY, value);
+        } catch (_) {}
+
+        const banner = document.getElementById("gpt-cookie-banner");
+        if (banner) banner.remove();
+
+        if (value === "accepted") {
+            loadGA4();
+        }
+    };
+
+    // Se o usuário já aceitou anteriormente, carrega o GA4 imediatamente
+    if (getConsent() === "accepted") {
+        loadGA4();
+    }
+
+    // Exibe aviso compacto de cookies na primeira visita (LGPD)
+    function renderCookieBanner() {
+        if (getConsent()) return;
+        if (document.getElementById("gpt-cookie-banner")) return;
+
+        const banner = document.createElement("aside");
+        banner.id = "gpt-cookie-banner";
+        banner.className = "cookie-banner";
+        banner.setAttribute("role", "region");
+        banner.setAttribute("aria-label", "Aviso de cookies e privacidade");
+        banner.innerHTML =
+            '<div class="cookie-banner-inner">' +
+                '<p class="cookie-banner-text">Usamos cookies de medição (Google Analytics 4) para entender visitas e cliques em links de afiliado, sem coletar dados sensíveis. Leia nossa <a href="/privacidade">Política de Privacidade</a>.</p>' +
+                '<div class="cookie-banner-actions">' +
+                    '<button type="button" id="gpt-cookie-accept" class="cookie-btn-accept">Aceitar</button>' +
+                    '<button type="button" id="gpt-cookie-reject" class="cookie-btn-reject">Apenas essenciais</button>' +
+                '</div>' +
+            '</div>';
+
+        document.body.appendChild(banner);
+
+        document.getElementById("gpt-cookie-accept").addEventListener("click", function () {
+            window.setCookieConsent("accepted");
+        });
+        document.getElementById("gpt-cookie-reject").addEventListener("click", function () {
+            window.setCookieConsent("essential");
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderCookieBanner);
+    } else {
+        renderCookieBanner();
     }
 
     window.trackSiteEvent = function (eventName, params) {
@@ -40,9 +106,7 @@
         if (typeof window.va === "function") {
             try {
                 window.va("event", { name: eventName, data: payload });
-            } catch (_) {
-                // Ignora se Vercel custom events não estiver ativo no plano gratuito
-            }
+            } catch (_) {}
         }
 
         if (GPT_ANALYTICS_CONFIG.debug) {
