@@ -22,9 +22,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/styles.css?v=3.4">
-    <link rel="stylesheet" href="/assets/guides.css?v=3.4">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/styles.css?v=4.0">
+    <link rel="stylesheet" href="/assets/guides.css?v=4.0">
     <link rel="icon" href="/favicon.ico?v=4" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=4">
@@ -81,12 +81,19 @@
 <body>
     <header class="guide-header-bar">
         <div class="guide-header-inner">
-            <a href="/" class="ml-logo" aria-label="Guia Pet Tech - Página Inicial"><img src="/assets/logo.png" alt="Guia Pet Tech" class="site-logo-img" width="62" height="62"></a>
+            <a href="/" class="ml-logo" aria-label="Guia Pet Tech - Página Inicial">
+                <img src="/assets/logo.png" alt="Guia Pet Tech" class="site-logo-img" width="54" height="54">
+                <span class="brand-lockup">
+                    <span class="brand-name">Guia Pet Tech</span>
+                    <span class="brand-tagline">Revista &amp; Curadoria Pet</span>
+                </span>
+            </a>
             <nav class="guide-nav-links" aria-label="Navegação principal">
-                <a href="/">Vitrine</a>
-                <a href="/guias" class="active">Guias de Compra</a>
-                <a href="/?categoria=tecnologia">Tecnologia Pet</a>
-                <a href="https://br.pinterest.com/guiapettech/" target="_blank" rel="noopener noreferrer">📌 Pinterest</a>
+                <a href="/">Capa</a>
+                <a href="/guias" class="active">Guias</a>
+                <a href="/curadoria">Curadoria</a>
+                <a href="/sobre">Sobre</a>
+                <a href="/contato">Contato</a>
             </nav>
         </div>
     </header>
@@ -106,10 +113,18 @@
                 <h1>Como Escolher Bebedouro ou Fonte para Gatos e Cães</h1>
                 <p class="guide-lead">Manter água limpa e acessível faz diferença direta na rotina de hidratação de cães e gatos. Veja o que diferenciar entre uma fonte de água corrente e um bebedouro com boia flutuante — e o checklist essencial para checar no anúncio antes de comprar.</p>
                 <div class="guide-meta-row">
-                    <span>Por <strong>Josué</strong> · Curadoria Guia Pet Tech · Atualizado em dezembro de 2026</span>
+                    <div class="guide-meta-author">
+                        <img src="/foto-josue.jpg" alt="Josué" width="34" height="34">
+                        <span>Por <strong>Josué</strong> · Atualizado em dezembro de 2026 · 4 min de leitura</span>
+                    </div>
                     <a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fguiapettech.blog.br%2Fguias%2Fbebedouro-fonte-caes-gatos&media=https%3A%2F%2Fguiapettech.blog.br%2Fthumbnail.png&description=Guia%20pr%C3%A1tico%3A%20como%20escolher%20bebedouro%20ou%20fonte%20com%20filtro%20para%20gatos%20e%20c%C3%A3es" target="_blank" rel="noopener noreferrer" class="pin-save-btn">📌 Salvar no Pinterest</a>
                 </div>
             </header>
+
+            <figure class="article-cover">
+                <img src="/assets/covers/cover-bebedouro-fonte.jpg" alt="Gato saudável em ambiente iluminado — guia de escolha entre bebedouro com boia flutuante e fonte elétrica" width="1200" height="675" fetchpriority="high">
+                <figcaption>Água limpa e bem posicionada incentiva a hidratação diária — veja quando preferir fonte elétrica ou boia flutuante.</figcaption>
+            </figure>
 
             <div class="disclosure-banner">
                 <strong>Aviso de Transparência e Afiliados:</strong> este conteúdo reúne critérios editoriais de compra e opções selecionadas do catálogo — <em>não realizamos testes físicos destes produtos</em>. Os links para o Mercado Livre são <strong>links de afiliado</strong>: podemos receber comissão em compras qualificadas sem custo extra para você. Confira preço, frete e avaliações recentes direto no anúncio.
@@ -220,18 +235,37 @@
             </section>
         </article>
 
+        <aside class="article-author-box" aria-label="Sobre o autor">
+            <img src="/foto-josue.jpg" alt="Josué — curador editorial do Guia Pet Tech" class="article-author-avatar" width="76" height="76" loading="lazy">
+            <div class="article-author-body">
+                <span class="article-author-kicker">Sobre o autor</span>
+                <h2 class="article-author-name">Josué</h2>
+                <p class="article-author-bio">Responsável pela curadoria editorial do Guia Pet Tech. Pesquisa fichas técnicas, dimensões reais e comentários recentes de compradores para organizar critérios práticos antes da compra — sem testes em laboratório inventados e sem preços congelados.</p>
+                <div class="article-author-links">
+                    <a href="/sobre">Sobre o Guia Pet Tech →</a>
+                    <a href="/curadoria">Como fazemos a curadoria →</a>
+                </div>
+            </div>
+        </aside>
+
         <section class="related-guides-box">
             <h2>Outros guias relacionados</h2>
             <div class="guides-grid">
-                <a href="/guias/gatificacao-apartamento" class="guide-hub-card">
-                    <span class="guide-hub-tag">🐱 Gatificação</span>
-                    <h3>Gatificação para apartamento: playground, arranhador e toca</h3>
-                    <span class="guide-hub-link-label">Ler guia →</span>
+                <a href="/guias/gatificacao-apartamento" class="guide-hub-card has-cover">
+                    <img src="/assets/covers/cover-gatificacao.jpg" alt="Gatificação para apartamento" class="guide-hub-thumb" width="1200" height="675" loading="lazy">
+                    <div class="guide-hub-body">
+                        <span class="guide-hub-tag">Gatos · Gatificação</span>
+                        <h3>Gatificação para apartamento: playground, arranhador e toca</h3>
+                        <span class="guide-hub-link-label">Ler guia →</span>
+                    </div>
                 </a>
-                <a href="/guias/tapete-higienico-caes" class="guide-hub-card">
-                    <span class="guide-hub-tag">🐶 Higiene Canina</span>
-                    <h3>Como escolher tapete higiênico para cães</h3>
-                    <span class="guide-hub-link-label">Ler guia →</span>
+                <a href="/guias/tapete-higienico-caes" class="guide-hub-card has-cover">
+                    <img src="/assets/covers/cover-tapete-caes.jpg" alt="Tapete higiênico para cães" class="guide-hub-thumb" width="1200" height="675" loading="lazy">
+                    <div class="guide-hub-body">
+                        <span class="guide-hub-tag">Cães · Higiene</span>
+                        <h3>Como escolher tapete higiênico para cães</h3>
+                        <span class="guide-hub-link-label">Ler guia →</span>
+                    </div>
                 </a>
             </div>
         </section>

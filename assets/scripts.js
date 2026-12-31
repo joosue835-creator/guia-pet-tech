@@ -7,11 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.value = initialState.search;
     }
 
+    filterEditorialArticles(initialState.category, initialState.search);
     renderProducts(initialState.category, initialState.search);
     setupFilters();
     setupSearch();
     setupFooterLinks();
     setupHeroCTAs();
+    setupResetFilterButton();
     setupModal();
 
     if (initialState.productSlug) {
@@ -42,7 +44,7 @@ const toSlugClass = (text) => {
 
 const readInitialUrlState = () => {
     const params = new URLSearchParams(window.location.search);
-    const validCategories = ['all', 'caes', 'gatos', 'conforto', 'brinquedos', 'tecnologia'];
+    const validCategories = ['all', 'caes', 'gatos', 'saude', 'alimentacao', 'produtos', 'conforto', 'brinquedos', 'tecnologia'];
     const catParam = (params.get('categoria') || 'all').toLowerCase();
     const searchParam = (params.get('busca') || '').trim();
     const productSlug = (params.get('produto') || '').trim();
@@ -54,24 +56,107 @@ const readInitialUrlState = () => {
 };
 
 const applyActiveCategory = (category) => {
-    const items = document.querySelectorAll('.category-item');
+    const items = document.querySelectorAll('.category-item[data-category]');
     items.forEach(i => i.classList.remove('active'));
     const target = document.querySelector(`.category-item[data-category="${category}"]`);
     if (target) {
         target.classList.add('active');
+    } else if (['conforto', 'brinquedos', 'tecnologia'].includes(category)) {
+        const prodTab = document.querySelector('.category-item[data-category="produtos"]');
+        if (prodTab) prodTab.classList.add('active');
     }
 };
 
 const getCategoryTitle = (key) => {
     const categoryNames = {
-        all: 'Curadoria em Destaque',
-        caes: 'Seleção para Cães 🐶',
-        gatos: 'Seleção para Gatos 🐱',
-        conforto: 'Conforto & Bem-Estar 🛏️',
-        brinquedos: 'Brinquedos & Enriquecimento 🎾',
-        tecnologia: 'Tecnologia Pet & Hidratação 🤖'
+        all: 'Seleção completa da redação',
+        caes: 'Seleção para Cães',
+        gatos: 'Seleção para Gatos',
+        saude: 'Saúde, Hidratação & Higiene',
+        alimentacao: 'Hidratação & Alimentação',
+        produtos: 'Todos os Produtos Curados',
+        conforto: 'Conforto & Bem-Estar',
+        brinquedos: 'Brinquedos & Enriquecimento',
+        tecnologia: 'Tecnologia Pet & Hidratação'
     };
-    return categoryNames[key] || 'Curadoria em Destaque';
+    return categoryNames[key] || 'Seleção da redação';
+};
+
+const getEditorialCategoryLabel = (key) => {
+    const labels = {
+        caes: 'Cães',
+        gatos: 'Gatos',
+        saude: 'Saúde',
+        alimentacao: 'Alimentação',
+        produtos: 'Produtos',
+        conforto: 'Conforto',
+        brinquedos: 'Brinquedos',
+        tecnologia: 'Tecnologia Pet'
+    };
+    return labels[key] || 'Todos';
+};
+
+// Filtra os cartões editoriais de artigos na capa da revista
+const filterEditorialArticles = (category = 'all', searchQuery = '') => {
+    const cards = document.querySelectorAll('#recent-articles-grid .article-card');
+    const notice = document.getElementById('category-filter-notice');
+    const noticeText = document.getElementById('category-filter-text');
+    const heading = document.getElementById('editorial-grid-heading');
+    if (!cards.length) return;
+
+    const q = (searchQuery || '').toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+        const cats = (card.dataset.articleCats || '').split(',').map(s => s.trim());
+        const isCoverDuplicate = card.dataset.coverDuplicate === 'true';
+        const text = card.textContent.toLowerCase();
+
+        let show = true;
+        if (q) {
+            show = text.includes(q);
+        } else if (category === 'all') {
+            show = !isCoverDuplicate;
+        } else if (category === 'produtos') {
+            show = true;
+        } else {
+            show = cats.includes(category);
+        }
+
+        card.hidden = !show;
+        if (show) visibleCount++;
+    });
+
+    if (heading) {
+        if (q) {
+            heading.textContent = `Artigos para "${searchQuery}"`;
+        } else if (category !== 'all') {
+            heading.textContent = `Guias em ${getEditorialCategoryLabel(category)}`;
+        } else {
+            heading.textContent = 'Artigos recentes';
+        }
+    }
+
+    if (notice && noticeText) {
+        if (q || category !== 'all') {
+            const label = q ? `busca "${searchQuery}"` : `editoria ${getEditorialCategoryLabel(category)}`;
+            noticeText.textContent = `Mostrando ${visibleCount} ${visibleCount === 1 ? 'guia' : 'guias'} para ${label}.`;
+            notice.classList.add('is-visible');
+        } else {
+            notice.classList.remove('is-visible');
+        }
+    }
+};
+
+const matchesProductCategory = (product, filter) => {
+    if (filter === 'all' || filter === 'produtos') return true;
+    if (filter === 'saude') {
+        return ['hidratacao', 'higiene_caes', 'higiene_gatos', 'banho'].includes(product.checklistType);
+    }
+    if (filter === 'alimentacao') {
+        return product.checklistType === 'hidratacao' || product.id === 10;
+    }
+    return Array.isArray(product.categories) && product.categories.includes(filter);
 };
 
 const getProductOffers = (product) => {
@@ -100,17 +185,17 @@ const buildOfferButtonsHTML = (product) => {
         return `
             <a href="${safeUrl}" target="_blank" rel="sponsored noopener noreferrer" class="card-cta-btn ${storeClass}" data-store="${safeStore}">
                 <span>Ver Preço no ${safeStore}</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true" style="display:inline-block; vertical-align:middle;"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.6" fill="none" aria-hidden="true" style="display:inline-block; vertical-align:middle;"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
             </a>
         `;
     }).join('');
 };
 
-// Criação dinâmica de Card honesto (sem preços/avaliações fixas ou desatualizadas)
+// Criação dinâmica de Card editorial honesto (sem preços fixos)
 const createProductCard = (product, index) => {
     const card = document.createElement('article');
     card.className = 'ml-card';
-    card.style.animationDelay = `${Math.min(index * 0.03, 0.25)}s`;
+    card.style.animationDelay = `${Math.min(index * 0.025, 0.2)}s`;
 
     const tagText = product.tag || 'Curadoria Pet';
     const tagClass = toSlugClass(tagText);
@@ -122,7 +207,7 @@ const createProductCard = (product, index) => {
         <button type="button" class="card-img-trigger" aria-label="Ver resumo e checklist de ${safeName}">
             <div class="card-img">
                 <span class="card-badge ${tagClass}">${escapeHTML(tagText)}</span>
-                <img src="${safeImage}" alt="${safeName}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=500&q=60';">
+                <img src="${safeImage}" alt="${safeName}" loading="lazy" onerror="this.src='/assets/logo.png';">
             </div>
         </button>
         <div class="card-content">
@@ -132,7 +217,7 @@ const createProductCard = (product, index) => {
             <p class="card-desc">${safeDesc}</p>
             <div class="card-live-price-box">
                 <span class="live-price-label">Consulta em tempo real</span>
-                <span class="live-price-sub">Veja preço atualizado, frete e avaliações recentes direto no anúncio.</span>
+                <span class="live-price-sub">Confira preço atual, frete e avaliações recentes no anúncio.</span>
             </div>
             <div class="card-actions">
                 ${buildOfferButtonsHTML(product)}
@@ -157,7 +242,7 @@ const createProductCard = (product, index) => {
     return card;
 };
 
-// Renderiza a grade ou seções sem duplicação na visão "Todos"
+// Renderiza a vitrine curada sem duplicação na visão "Todos" / "Produtos"
 const renderProducts = (filter = 'all', searchQuery = '') => {
     const container = document.getElementById('product-area');
     if (!container) return;
@@ -174,16 +259,16 @@ const renderProducts = (filter = 'all', searchQuery = '') => {
         );
     };
 
-    if (searchQuery || filter !== 'all') {
+    if (searchQuery || (filter !== 'all' && filter !== 'produtos')) {
         let filtered = products.filter(matchSearch);
 
-        if (filter !== 'all') {
-            filtered = filtered.filter(p => p.categories.includes(filter));
+        if (filter !== 'all' && filter !== 'produtos') {
+            filtered = filtered.filter(p => matchesProductCategory(p, filter));
         }
 
-        const titleText = searchQuery ? `Resultados para "${searchQuery}"` : getCategoryTitle(filter);
+        const titleText = searchQuery ? `Produtos para "${searchQuery}"` : getCategoryTitle(filter);
 
-        const heading = document.createElement('h2');
+        const heading = document.createElement('h3');
         heading.className = 'section-heading';
         heading.textContent = titleText;
         container.appendChild(heading);
@@ -191,7 +276,7 @@ const renderProducts = (filter = 'all', searchQuery = '') => {
         if (filtered.length === 0) {
             const empty = document.createElement('div');
             empty.className = 'empty-state';
-            empty.innerHTML = `<span>🔍</span><p>Nenhum produto encontrado. Tente outro termo.</p>`;
+            empty.innerHTML = `<span>🔍</span><p>Nenhum produto encontrado para este filtro. Tente outro termo.</p>`;
             container.appendChild(empty);
             return;
         }
@@ -205,12 +290,12 @@ const renderProducts = (filter = 'all', searchQuery = '') => {
 
         container.appendChild(grid);
     } else {
-        // Na home ("Todos"), cada um dos 16 itens aparece uma única vez, com Tecnologia Pet no topo
+        // Na capa ("all" ou "produtos"), cada um dos 16 itens aparece uma única vez por seção
         const shownIds = new Set();
         const sectionsData = [
-            { id: 'tecnologia', title: 'Tecnologia Pet & Hidratação 🤖', filterFn: (p) => p.categories.includes('tecnologia') },
-            { id: 'gatos', title: 'Seleção para Gatos 🐱', filterFn: (p) => p.categories.includes('gatos') },
-            { id: 'caes', title: 'Seleção para Cães 🐶', filterFn: (p) => p.categories.includes('caes') }
+            { id: 'tecnologia', title: 'Hidratação & Tecnologia Pet', filterFn: (p) => p.categories.includes('tecnologia') },
+            { id: 'gatos', title: 'Curadoria para Gatos', filterFn: (p) => p.categories.includes('gatos') },
+            { id: 'caes', title: 'Curadoria para Cães', filterFn: (p) => p.categories.includes('caes') }
         ];
 
         let hasAnyProduct = false;
@@ -226,7 +311,7 @@ const renderProducts = (filter = 'all', searchQuery = '') => {
             sectionEl.className = 'section-category';
             sectionEl.id = `section-${sec.id}`;
 
-            const heading = document.createElement('h2');
+            const heading = document.createElement('h3');
             heading.className = 'section-heading';
             heading.textContent = sec.title;
             sectionEl.appendChild(heading);
@@ -341,6 +426,18 @@ const closeProductModal = () => {
     document.body.style.overflow = '';
 };
 
+const setupResetFilterButton = () => {
+    const btn = document.getElementById('category-reset-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        applyActiveCategory('all');
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = '';
+        filterEditorialArticles('all', '');
+        renderProducts('all', '');
+    });
+};
+
 // Event Listeners para Busca
 const setupSearch = () => {
     const input = document.getElementById('search-input');
@@ -351,12 +448,14 @@ const setupSearch = () => {
         debounceTimer = setTimeout(() => {
             const active = document.querySelector('.category-item.active');
             const cat = active ? active.dataset.category : 'all';
-            renderProducts(cat, e.target.value.trim());
+            const q = e.target.value.trim();
+            filterEditorialArticles(cat, q);
+            renderProducts(cat, q);
         }, 180);
     });
 };
 
-// Event Listeners para Filtros do Menu
+// Event Listeners para Categorias da Revista
 const setupFilters = () => {
     const items = document.querySelectorAll('.category-item[data-category]');
     items.forEach(item => {
@@ -367,7 +466,16 @@ const setupFilters = () => {
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
 
+            filterEditorialArticles(category, '');
             renderProducts(category, '');
+
+            if (category === 'produtos') {
+                const showcase = document.getElementById('selecao-produtos');
+                if (showcase) showcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (category !== 'all') {
+                const articles = document.getElementById('artigos-recentes');
+                if (articles) articles.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
 
             if (typeof window.trackSiteEvent === 'function') {
                 window.trackSiteEvent('filter_category', { category });
@@ -376,9 +484,9 @@ const setupFilters = () => {
     });
 };
 
-// Event Listeners para Banners do Hero
+// Event Listeners para CTAs auxiliares
 const setupHeroCTAs = () => {
-    document.querySelectorAll('.hero-cta').forEach(btn => {
+    document.querySelectorAll('.hero-cta[data-target]').forEach(btn => {
         btn.addEventListener('click', () => {
             const targetCat = btn.dataset.target;
             applyActiveCategory(targetCat);
@@ -386,9 +494,10 @@ const setupHeroCTAs = () => {
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
 
+            filterEditorialArticles(targetCat, '');
             renderProducts(targetCat, '');
 
-            const productArea = document.getElementById('product-area');
+            const productArea = document.getElementById('selecao-produtos') || document.getElementById('product-area');
             if (productArea) {
                 productArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
@@ -396,7 +505,7 @@ const setupHeroCTAs = () => {
     });
 };
 
-// Event Listeners para Links do Footer
+// Event Listeners para Links de Categoria do Rodapé
 const setupFooterLinks = () => {
     document.querySelectorAll('[data-cat]').forEach(link => {
         link.addEventListener('click', (e) => {
@@ -407,11 +516,12 @@ const setupFooterLinks = () => {
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.value = '';
 
+            filterEditorialArticles(cat, '');
             renderProducts(cat, '');
 
-            const productArea = document.getElementById('product-area');
-            if (productArea) {
-                productArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const targetEl = document.getElementById('selecao-produtos') || document.getElementById('product-area');
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
     });
