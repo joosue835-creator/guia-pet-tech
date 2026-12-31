@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/assets",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
