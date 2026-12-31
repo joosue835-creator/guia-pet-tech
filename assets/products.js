@@ -65,9 +65,9 @@ const products = [
         slug: "tapete-higienico-espaco-de-bicho-50-unidades",
         name: "Tapete Higiênico Espaço De Bicho 50 Unidades",
         image: "Imagens Pet/Tapete Higienico Espaço De Bicho 50 Unidades.webp",
-        link: "https://meli.la/2kt4iRm",
+        link: "https://meli.la/2P37GVE",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/2kt4iRm", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/2P37GVE", primary: true }
         ],
         tag: "Higiene",
         checklistType: "higiene_caes",
@@ -79,27 +79,27 @@ const products = [
     {
         id: 2,
         slug: "bebedouro-caes-gatos-pelo-longo-2-litros-filtro-carvao",
-        name: "Bebedouro Cães Gatos Pelo Longo 2 Litros Filtro De Carvão Verde",
+        name: "Bebedouro Cães Gatos Pelo Longo 2,3L Filtro De Carvão Verde",
         image: "Imagens Pet/Bebedouro Cães Gatos Pelo Longo 2 Litros Filtro De Carvao Cor Verde.webp",
-        link: "https://meli.la/2BjmLXo",
+        link: "https://meli.la/17XWV9k",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/2BjmLXo", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/17XWV9k", primary: true }
         ],
         tag: "Tecnologia Pet",
         checklistType: "hidratacao",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "tecnologia"],
-        description: "Bebedouro com capacidade de 2 litros, filtro de carvão e sistema de disco/boia flutuante projetado para reduzir respingos e evitar que pets de pelo longo molhem o focinho ao beber água."
+        description: "Bebedouro com capacidade de 2,3L, filtro de carvão e sistema de disco/boia flutuante projetado para reduzir respingos e evitar que pets de pelo longo molhem o focinho ao beber água."
     },
     {
         id: 3,
         slug: "coleira-peitoral-colete-refletivo-guia-azul-p",
         name: "Coleira Peitoral Colete Refletivo + Guia Azul Top Reflexível P",
         image: "Imagens Pet/coleira-peitoral-azul.webp",
-        link: "https://meli.la/15dHgP7",
+        link: "https://meli.la/1Z1UsNs",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/15dHgP7", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1Z1UsNs", primary: true }
         ],
         tag: "Passeio",
         checklistType: "passeio",
@@ -113,9 +113,9 @@ const products = [
         slug: "shampoo-antiparasitario-world-500ml",
         name: "Shampoo Para Cães Antiparasitário Antipulgas Carrapato World 500ml",
         image: "Imagens Pet/Shampoo Para Cães Antiparasitário Antipulgas Carrapato 500ml World Veterinaria.webp",
-        link: "https://meli.la/1CN6529",
+        link: "https://meli.la/2GuvXkG",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/1CN6529", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/2GuvXkG", primary: true }
         ],
         tag: "Banho & Cuidado",
         checklistType: "banho",
@@ -129,9 +129,9 @@ const products = [
         slug: "tapete-higienico-sanol-dog-60x80-30-unidades",
         name: "Tapete Higiênico Sanol Dog 60x80cm 30 Unidades",
         image: "Imagens Pet/Tapete higiênico Sanol Dog 60x80cm 30 unidades.webp",
-        link: "https://meli.la/1bs1UTq",
+        link: "https://meli.la/1exWuML",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/1bs1UTq", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1exWuML", primary: true }
         ],
         tag: "Higiene",
         checklistType: "higiene_caes",
@@ -145,9 +145,9 @@ const products = [
         slug: "fonte-bebedouro-gato-caes-pet-1-8l-filtro-rosa",
         name: "Fonte Bebedouro Gato Cães Pet 1,8L com Filtro Rosa",
         image: "Imagens Pet/Fonte Bebedouro Gato Cães Pet 1,8L com Filtro; Cor Rosa.webp",
-        link: "https://meli.la/12s85ZA",
+        link: "https://meli.la/2YR9shb",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/12s85ZA", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/2YR9shb", primary: true }
         ],
         tag: "Tecnologia Pet",
         checklistType: "hidratacao",
@@ -159,27 +159,27 @@ const products = [
     {
         id: 7,
         slug: "mordedor-tridimensional-4-dogs-nylon-p",
-        name: "Mordedor Tridimensional Brinquedo 4 Dogs Nylon Para Cães P",
+        name: "Biobone Mordedor Madeira Ossinho",
         image: "Imagens Pet/Mordedor Tridimensional Brinquedo 4 Dogs Nylon Para Cães P.webp",
-        link: "https://meli.la/12A3ucj",
+        link: "https://meli.la/2V3t5Bf",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/12A3ucj", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/2V3t5Bf", primary: true }
         ],
         tag: "Brinquedos",
         checklistType: "brinquedos",
         type: "physical",
         targetPet: "caes",
         categories: ["caes", "brinquedos"],
-        description: "Mordedor tridimensional em nylon atóxico para cães de porte pequeno (P), desenvolvido para enriquecimento ambiental e alívio do instinto de roer."
+        description: "Biobone Mordedor Madeira Ossinho para cães, desenvolvido para enriquecimento ambiental e alívio do instinto de roer."
     },
     {
         id: 8,
         slug: "caixa-de-transporte-n1-pequeno-porte",
         name: "Caixa De Transporte Cachorro Gato Coelho N1 Pequeno Porte",
         image: "Imagens Pet/Caixa De Transporte Cachorro Gato Coelho N1 Pequeno Porte.webp",
-        link: "https://meli.la/22CLigo",
+        link: "https://meli.la/1bBrT4u",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/22CLigo", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1bBrT4u", primary: true }
         ],
         tag: "Transporte",
         checklistType: "transporte",
@@ -195,9 +195,9 @@ const products = [
         slug: "areia-sanitaria-biodegradavel-meau-4kg",
         name: "Areia Sanitária Biodegradável Meau 4kg",
         image: "Imagens Gatos/Areia Sanitaria Biodegradável Meau 4kg.webp",
-        link: "https://meli.la/2dwYhaW",
+        link: "https://meli.la/2ycvEDK",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/2dwYhaW", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/2ycvEDK", primary: true }
         ],
         tag: "Higiene",
         checklistType: "higiene_gatos",
@@ -211,9 +211,9 @@ const products = [
         slug: "caixa-de-areia-com-acessorios-areia-4kg",
         name: "Caixa De Areia com Acessórios + Areia Higiênica 4kg",
         image: "Imagens Gatos/caixa-de-areia-acessorios.webp",
-        link: "https://meli.la/1BuC7wm",
+        link: "https://meli.la/1LJRPix",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/1BuC7wm", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1LJRPix", primary: true }
         ],
         tag: "Higiene",
         checklistType: "higiene_gatos",
@@ -227,9 +227,9 @@ const products = [
         slug: "arranhador-poste-brinquedo-duplo-gatos",
         name: "Arranhador Para Gatos Poste Com Brinquedo Duplo",
         image: "Imagens Gatos/Arranhador Para Gatos Poste Com Brinquedo Duplo.webp",
-        link: "https://meli.la/25EPEuA",
+        link: "https://meli.la/1rroDeL",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/25EPEuA", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1rroDeL", primary: true }
         ],
         tag: "Gatificação",
         checklistType: "gatificacao",
@@ -243,9 +243,9 @@ const products = [
         slug: "caminha-tenda-cabana-toca-iglu-gatos-40cm",
         name: "Caminha Tenda Luxo Cabana Toca Para Gatos Iglu 40cm",
         image: "Imagens Gatos/Caminha Tenda Luxo Cabana Toca Para Gatos Iglu 40cm.webp",
-        link: "https://meli.la/19TCRpE",
+        link: "https://meli.la/1mfHyfY",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/19TCRpE", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1mfHyfY", primary: true }
         ],
         tag: "Conforto",
         checklistType: "conforto",
@@ -259,9 +259,9 @@ const products = [
         slug: "bolsa-transporte-mochila-astronauta-rosa",
         name: "Bolsa Transporte Gato Cachorro Mochila Astronauta Rosa",
         image: "Imagens Gatos/Bolsa Gato Cachorro Transparente Transporte Mochila Cor Rosa.webp",
-        link: "https://meli.la/2zq1oRX",
+        link: "https://meli.la/1PVBwpn",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/2zq1oRX", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1PVBwpn", primary: true }
         ],
         tag: "Transporte",
         checklistType: "transporte",
@@ -275,9 +275,9 @@ const products = [
         slug: "kit-3-abacate-brinquedo-gato-catnip",
         name: "Kit 3 Abacate Brinquedo Para Gato Com Bola Catnip",
         image: "Imagens Gatos/Kit 3 Abacate Brinquedo Para Gato Com Bola Catnip Removível.webp",
-        link: "https://meli.la/2etMFXY",
+        link: "https://meli.la/1xJaXYh",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/2etMFXY", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1xJaXYh", primary: true }
         ],
         tag: "Brinquedos",
         checklistType: "brinquedos",
@@ -291,9 +291,9 @@ const products = [
         slug: "playground-gatos-9-pecas-prateleira-nicho-mdf",
         name: "Playground Gatos 9pç Prateleira Nicho MDF Montado",
         image: "Imagens Gatos/Playground Gatos 9pç Prateleira Nicho Montado Frente Moderna.webp",
-        link: "https://meli.la/1NdS5TK",
+        link: "https://meli.la/2reyByr",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/1NdS5TK", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/2reyByr", primary: true }
         ],
         tag: "Gatificação",
         checklistType: "gatificacao",
@@ -307,9 +307,9 @@ const products = [
         slug: "casa-para-gatos-2-andares-3-pisos-condominio",
         name: "Casa Para Gatos 2 Andares 3 Pisos Condomínio Premium",
         image: "Imagens Gatos/D_NQ_NP_2X_632251-CBT100861902920_122025-F.webp",
-        link: "https://meli.la/23Pdtrg",
+        link: "https://meli.la/1twrtpB",
         offers: [
-            { store: "Mercado Livre", url: "https://meli.la/23Pdtrg", primary: true }
+            { store: "Mercado Livre", url: "https://meli.la/1twrtpB", primary: true }
         ],
         tag: "Gatificação",
         checklistType: "gatificacao",
