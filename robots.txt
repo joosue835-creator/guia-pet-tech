@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://guia-pet-tech.vercel.app/sitemap.xml
+Sitemap: https://guiapettech.blog.br/sitemap.xml
